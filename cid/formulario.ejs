@@ -1,0 +1,49 @@
+<%- include('../partials/header') %>
+<%- include('../partials/sidebar') %>
+
+<h1 class="mb-4">
+    Cadastro de CID
+</h1>
+
+<div class="card shadow border-0">
+
+<div class="card-header bg-primary text-white">
+    Dados do CID
+</div>
+
+<div class="card-body">
+
+    <div class="mb-3">
+
+        <label>Código CID</label>
+
+        <input type="text"
+               class="form-control"
+               name="codigo">
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Descrição</label>
+
+        <textarea class="form-control"
+                  rows="4"
+                  name="descricao"></textarea>
+
+    </div>
+
+    <button class="btn btn-success">
+        💾 Salvar
+    </button>
+
+    <a href="/cid"
+       class="btn btn-secondary">
+       Cancelar
+    </a>
+
+</div>
+
+</div>
+
+<%- include('../partials/footer') %>

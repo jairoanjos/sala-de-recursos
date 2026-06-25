@@ -1,0 +1,24 @@
+<div class="card">
+    <div class="card-body">
+
+        <h4>Excluir Escola</h4>
+
+        <p>
+            Deseja realmente excluir a escola
+            <strong><%= escola.nome %></strong>?
+        </p>
+
+        <form action="/escola/<%= escola.id %>/excluir" method="POST">
+
+            <button type="submit" class="btn btn-danger">
+                Excluir
+            </button>
+
+            <a href="/escola" class="btn btn-secondary">
+                Cancelar
+            </a>
+
+        </form>
+
+    </div>
+</div>

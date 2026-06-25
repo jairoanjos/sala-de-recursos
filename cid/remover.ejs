@@ -1,0 +1,24 @@
+<div class="card">
+    <div class="card-body">
+
+        <h4>Excluir CID</h4>
+
+        <p>
+            Deseja realmente excluir o CID
+            <strong><%= cid.codigo %></strong> ?
+        </p>
+
+        <form action="/cid/<%= cid.id %>/excluir" method="POST">
+
+            <button type="submit" class="btn btn-danger">
+                Excluir
+            </button>
+
+            <a href="/cid" class="btn btn-secondary">
+                Cancelar
+            </a>
+
+        </form>
+
+    </div>
+</div>

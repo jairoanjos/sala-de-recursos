@@ -1,0 +1,73 @@
+<%- include('../partials/header') %>
+
+<div class="container mt-5">
+
+    <h1 class="mb-4">
+        Cadastro de Escola
+    </h1>
+
+    <div class="card shadow border-0">
+
+        <div class="card-header bg-primary text-white">
+            Dados da Escola
+        </div>
+
+        <div class="card-body">
+
+            <form method="post">
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Nome da Escola
+                    </label>
+
+                    <input
+                        type="text"
+                        name="nome"
+                        class="form-control"
+                        value="<%= escola?.nome || '' %>">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Endereço
+                    </label>
+
+                    <input
+                        type="text"
+                        name="endereco"
+                        class="form-control"
+                        value="<%= escola?.endereco || '' %>">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Telefone
+                    </label>
+
+                    <input
+                        type="text"
+                        name="telefone"
+                        class="form-control"
+                        value="<%= escola?.telefone || '' %>">
+                </div>
+
+                <hr>
+
+                <button class="btn btn-success">
+                    💾 Salvar
+                </button>
+
+                <a href="/escola" class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,140 @@
+<%- include('../partials/header') %>
+
+<%- include('../partials/sidebar') %>
+
+<div class="row page-titles mx-0">
+    <div class="col-sm-6 p-md-0">
+        <div class="welcome-text">
+            <h4><%= titulo %></h4>
+            <p class="mb-0">&raquo; Consulte todos os professores cadastrados</p>
+        </div>
+    </div>
+
+    <div class="col-sm-6 p-md-0 justify-content-sm-end mt-2 mt-sm-0 d-flex">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a href="/">Inicial</a>
+            </li>
+            <li class="breadcrumb-item active">
+                <a href="javascript:void(0)">Professores</a>
+            </li>
+        </ol>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-12">
+
+        <div class="card">
+
+            <div class="card-header">
+
+                <div class="basic-form flex-grow-1">
+                    <form>
+                        <div class="form-row">
+
+                            <div class="col-lg-10">
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    placeholder="Digite para pesquisar...">
+                            </div>
+
+                            <div class="col-lg-2 mt-2 mt-lg-0">
+                                <button
+                                    type="submit"
+                                    class="btn btn-warning btn-block">
+                                    Pesquisar
+                                </button>
+                            </div>
+
+                        </div>
+                    </form>
+                </div>
+
+                <a href="/professor/criar"
+                   class="btn btn-primary mb-2">
+                    Adicionar Novo Professor
+                </a>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover table-striped">
+
+                        <thead class="thead-dark">
+
+                            <tr>
+                                <th>#</th>
+                                <th>Nome</th>
+                                <th>CPF</th>
+                                <th>Especialidade</th>
+                                <th>Telefone</th>
+                                <th>E-mail</th>
+                                <th class="text-center" style="width:180px;">
+                                    Ações
+                                </th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                        <% for(let index = 0; index < professores.length; index++) { %>
+
+                            <tr>
+
+                                <td><%= index + 1 %></td>
+
+                                <td><%= professores[index].nome %></td>
+
+                                <td><%= professores[index].cpf %></td>
+
+                                <td><%= professores[index].especialidade %></td>
+
+                                <td><%= professores[index].telefone %></td>
+
+                                <td><%= professores[index].email %></td>
+
+                                <td class="text-center">
+
+                                    <a
+                                        href="/professor/<%= professores[index].id %>/editar"
+                                        class="btn btn-warning btn-sm mr-2">
+
+                                        <i class="fa fa-pencil"></i>
+                                        Editar
+
+                                    </a>
+
+                                    <a
+                                        href="/professor/<%= professores[index].id %>/excluir"
+                                        class="btn btn-danger btn-sm">
+
+                                        <i class="fa fa-trash"></i>
+                                        Excluir
+
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                        <% } %>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+<%- include('../partials/footer') %>

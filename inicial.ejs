@@ -1,0 +1,24 @@
+<h1><%= titulo %></h1>
+
+<p>
+    Data/Hora:
+    <%= horaAgora %>
+</p>
+
+<hr>
+
+<h3>Módulos do Sistema</h3>
+
+<ul>
+
+    <% listaModulos.forEach(modulo => { %>
+
+        <li>
+            <strong><%= modulo.nome %></strong>
+            <br>
+            <%= modulo.descricao %>
+        </li>
+
+    <% }) %>
+
+</ul>

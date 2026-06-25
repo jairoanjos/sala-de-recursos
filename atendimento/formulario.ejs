@@ -1,0 +1,184 @@
+<%- include('../partials/header') %>
+<%- include('../partials/sidebar') %>
+
+<% const atendimento = locals.atendimento || {} %>
+<% const alunos = locals.alunos || [] %>
+<% const professores = locals.professores || [] %>
+<% const profissionais = locals.profissionais || [] %>
+<% const cids = locals.cids || [] %>
+
+
+</div><div class="card">
+    <div class="card-body">
+
+        <form action="/atendimento/<%= atendimento.id ? atendimento.id + '/editar' : 'criar' %>" method="POST">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label>Aluno</label>
+
+                    <select class="form-control" name="alunoId">
+
+                        <option value="">
+                            Selecione o aluno
+                        </option>
+
+                        <% alunos.forEach(aluno => { %>
+
+                            <option value="<%= aluno.id %>"
+                                <%= aluno.id == atendimento.alunoId ? 'selected' : '' %>>
+
+                                <%= aluno.nome %>
+
+                            </option>
+
+                        <% }) %>
+
+                    </select>
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label>Professor</label>
+
+                    <select class="form-control" name="professorId">
+
+                        <option value="">
+                            Selecione o professor
+                        </option>
+
+                        <% professores.forEach(professor => { %>
+
+                            <option value="<%= professor.id %>"
+                                <%= professor.id == atendimento.professorId ? 'selected' : '' %>>
+
+                                <%= professor.nome %>
+
+                            </option>
+
+                        <% }) %>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label>Profissional</label>
+
+                    <select class="form-control" name="profissionalId">
+
+                        <option value="">
+                            Selecione o profissional
+                        </option>
+
+                        <% profissionais.forEach(profissional => { %>
+
+                            <option value="<%= profissional.id %>"
+                                <%= profissional.id == atendimento.profissionalId ? 'selected' : '' %>>
+
+                                <%= profissional.nome %>
+
+                            </option>
+
+                        <% }) %>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label>CID</label>
+
+                    <select class="form-control" name="cidId">
+
+                        <option value="">
+                            Selecione o CID
+                        </option>
+
+                        <% cids.forEach(cid => { %>
+
+                            <option value="<%= cid.id %>"
+                                <%= cid.id == atendimento.cidId ? 'selected' : '' %>>
+
+                                <%= cid.codigo %>
+
+                            </option>
+
+                        <% }) %>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label>Data do Atendimento</label>
+
+                    <input
+                        type="date"
+                        class="form-control"
+                        name="dataAtendimento"
+                        value="<%= atendimento.dataAtendimento ? new Date(atendimento.dataAtendimento).toISOString().split('T')[0] : '' %>"
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label>Horário</label>
+
+                    <input
+                        type="time"
+                        class="form-control"
+                        name="horario"
+                        value="<%= atendimento.horario || '' %>">
+
+                </div>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>Descrição</label>
+
+                <textarea
+                    class="form-control"
+                    rows="3"
+                    name="descricao"><%= atendimento.descricao || '' %></textarea>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label>Observações</label>
+
+                <textarea
+                    class="form-control"
+                    rows="3"
+                    name="observacoes"><%= atendimento.observacoes || '' %></textarea>
+
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Salvar Atendimento
+            </button>
+
+            <a href="/atendimento" class="btn btn-warning">
+                Cancelar
+            </a>
+
+        </form>
+
+    </div>
+</div>
+<%- include('../partials/footer') %>

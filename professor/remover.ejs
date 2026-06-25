@@ -1,0 +1,34 @@
+<div class="card">
+
+    <div class="card-header">
+        <h4>Excluir Professor</h4>
+    </div>
+
+    <div class="card-body">
+
+        <p>
+
+            Deseja realmente excluir o professor
+            <strong><%= professor.nome %></strong>?
+
+        </p>
+
+        <a
+            href="/professor/<%= professor.id %>/excluir"
+            class="btn btn-danger">
+
+            Excluir
+
+        </a>
+
+        <a
+            href="/professor"
+            class="btn btn-secondary">
+
+            Cancelar
+
+        </a>
+
+    </div>
+
+</div>

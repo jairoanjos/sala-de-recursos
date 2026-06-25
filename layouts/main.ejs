@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <title>Sala de Recursos - Sistema de Gestão</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon.png">
+
+    <!-- CSS Template -->
+    <link rel="stylesheet" href="/vendor/owl-carousel/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="/vendor/owl-carousel/css/owl.theme.default.min.css">
+    <link href="/vendor/jqvmap/css/jqvmap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- Preloader -->
+    <%- include('partials/preloader') %>
+
+    <!-- Main Wrapper -->
+    <div id="main-wrapper">
+
+        <!-- Logo / Nav Header -->
+        <%- include('partials/nav-header') %>
+
+        <!-- Header -->
+        <%- include('partials/header') %>
+
+        <!-- Sidebar -->
+        <%- include('partials/sidebar') %>
+
+        <!-- Conteúdo Principal -->
+        <div class="content-body">
+
+            <div class="container-fluid">
+
+                <div class="row page-titles mx-0">
+                    <div class="col-sm-6 p-md-0">
+                        <div class="welcome-text">
+                            <h4>Bem-vindo ao Sistema Sala de Recursos</h4>
+                            <span>
+                                Gerenciamento de Aluno, Professor, Escola,
+                                Profissional, CID e Atendimento
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <%- body %>
+
+            </div>
+
+        </div>
+        <!-- Fim Conteúdo -->
+
+        

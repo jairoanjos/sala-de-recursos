@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-danger text-white">
+            <h3>Excluir Aluno</h3>
+        </div>
+
+        <div class="card-body">
+
+            <p class="fs-5">
+                Deseja realmente excluir o aluno
+                <strong><%= aluno.nome %></strong>?
+            </p>
+
+            <form method="post">
+
+                <button type="submit" class="btn btn-danger">
+                    🗑 Excluir
+                </button>
+
+                <a href="/aluno" class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<%- include('../partials/footer') %>

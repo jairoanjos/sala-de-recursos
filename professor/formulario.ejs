@@ -1,0 +1,47 @@
+<%- include('../partials/header') %>
+<%- include('../partials/sidebar') %>
+
+<h1 class="mb-4">Cadastro de Professor</h1>
+
+<div class="card shadow border-0">
+
+    <div class="card-header bg-primary text-white">
+        Dados do Professor
+    </div>
+
+    <div class="card-body">
+
+        <div class="mb-3">
+            <label>Nome</label>
+            <input type="text"
+                   class="form-control"
+                   name="nome">
+        </div>
+
+        <div class="mb-3">
+            <label>Telefone</label>
+            <input type="text"
+                   class="form-control"
+                   name="telefone">
+        </div>
+
+        <div class="mb-3">
+            <label>Email</label>
+            <input type="email"
+                   class="form-control"
+                   name="email">
+        </div>
+
+        <button class="btn btn-success">
+            💾 Salvar
+        </button>
+
+        <a href="/professor"
+           class="btn btn-secondary">
+            Cancelar
+        </a>
+
+    </div>
+
+</div>
+<%- include('../partials/footer') %>
